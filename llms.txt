@@ -1,0 +1,7 @@
+# AI & Local Hardware Lab
+
+> Measured local AI hardware benchmarks, multi-node cluster builds, and zero-cost open-source automation pipelines.
+
+## Published Guides & Benchmarks
+
+- [RTX 3070 8 GB vs Apple M3 Pro (18 GB): Real Local AI Cluster Benchmarks (2026)](https://aihardwarelab.pages.dev/posts/rtx-3070-8gb-vs-apple-m3-pro-local-ai-benchmarks-2026.html)
