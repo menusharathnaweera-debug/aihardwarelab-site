@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aihardwarelab.pages.dev/sitemap.xml
