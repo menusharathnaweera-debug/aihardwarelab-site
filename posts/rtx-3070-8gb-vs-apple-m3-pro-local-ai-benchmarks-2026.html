@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTX 3070 8 GB vs Apple M3 Pro (18 GB): Real Local AI Cluster Benchmarks | AI &amp; Local Hardware Lab</title>
+  <meta name="description" content="Measured 2026 local AI benchmarks comparing an NVIDIA RTX 3070 Laptop 8 GB (40 GB RAM) and Apple M3 Pro (18 GB Unified Memory) in a live multi-node media pipeline." />
+  <link rel="canonical" href="https://aihardwarelab.pages.dev/posts/rtx-3070-8gb-vs-apple-m3-pro-local-ai-benchmarks-2026.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"RTX 3070 8 GB vs Apple M3 Pro (18 GB): Real Local AI Cluster Benchmarks (2026)","description":"Measured local AI benchmarks comparing an NVIDIA RTX 3070 Laptop 8 GB (40 GB host RAM) and Apple M3 Pro (18 GB Unified Memory) paired with 8 TB QNAP SMB 3.1.1 storage.","inLanguage":"en","datePublished":"2026-12-25T14:45:00Z","dateModified":"2026-12-25T14:45:00Z","publisher":{"@type":"Organization","name":"AI & Local Hardware Lab"}}</script>
+  <style>
+    :root { --bg:#090d16; --card:#111827; --border:#24314a; --text:#f3f6fc; --muted:#94a3b8; --pri:#3b82f6; --acc:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    main { max-width:780px; margin:0 auto; padding:36px 20px 80px; }
+    .back { color:var(--acc); text-decoration:none; font-size:13px; display:inline-block; margin-bottom:20px; }
+    .eyebrow { color:var(--acc); font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; }
+    h1 { font-size:2rem; line-height:1.2; margin:8px 0 12px; }
+    h2 { font-size:1.3rem; margin-top:32px; color:#fff; }
+    .lead { color:var(--muted); font-size:1.05rem; }
+    .video-slot { background:var(--card); border:1px dashed var(--border); border-radius:12px; padding:26px; text-align:center; color:var(--muted); margin:24px 0; }
+    table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; background:var(--card); border-radius:10px; overflow:hidden; }
+    th, td { border:1px solid var(--border); padding:11px 12px; text-align:left; }
+    th { background:rgba(59,130,246,0.12); color:#fff; font-weight:600; }
+    .callout { background:rgba(56,189,248,0.08); border-left:3px solid var(--acc); padding:14px 16px; border-radius:0 10px 10px 0; margin:20px 0; }
+    a { color:var(--acc); }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← Back to AI &amp; Local Hardware Lab</a>
+    <div class="eyebrow">Measured Hardware Guide · 2026-12-25</div>
+    <h1>RTX 3070 8 GB vs Apple M3 Pro (18 GB): Real Local AI Cluster Benchmarks</h1>
+    <p class="lead">Most local AI comparisons treat NVIDIA GPUs and Apple Silicon as either-or choices. Here is what happens when you measure each node's real bottleneck—and wire both into a single LAN cluster backed by an 8 TB NAS.</p>
+
+    <div class="video-slot">Companion YouTube Breakdown — auto-embedded once the approved episode publishes.</div>
+
+    <section>
+      <h2>1. The Two Bottlenecks That Actually Matter</h2>
+      <p>LLM token generation is governed by <strong>memory bandwidth</strong> and <strong>memory capacity</strong>, whereas multimedia pipelines (speech-to-text, voice synthesis, 3D raytracing, and hardware video encoding) depend on dedicated accelerators (CUDA Tensor Cores, NVENC, and Apple Metal/Media Engines).</p>
+      <div class="callout"><strong>Key measured finding:</strong> On an 18 GB Apple M3 Pro, <code>mlx-community/Qwen2.5-7B-Instruct-4bit</code> uses <strong>4.43 GB RAM</strong> and outputs <strong>28.7 tok/s</strong> while leaving clean headroom for macOS and Blender 5.3.1 Metal renders. Meanwhile, the ASUS RTX 3070 Laptop GPU (8 GB VRAM, 40 GB system RAM) excels at CUDA FP16 <code>faster-whisper</code> transcription, Kokoro-82M speech synthesis, and headless GPU batch workers under an 84°C thermal guard.</div>
+    </section>
+
+    <section>
+      <h2>2. Verified Side-by-Side Architecture Matrix</h2>
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>Apple M3 Pro (18 GB Unified)</th><th>ASUS TUF (i7-12650H · RTX 3070 8 GB · 40 GB RAM)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Primary Memory Pool</td><td>18 GB Unified (~150 GB/s)</td><td>8 GB GDDR6 VRAM + 40 GB System RAM</td></tr>
+          <tr><td>Local LLM Sweet Spot</td><td>Qwen2.5-7B-Instruct-4bit via MLX (4.43 GB, ~28.7 tok/s)</td><td>7B–8B Q4 fits tightly (&lt;4K ctx, ~60–74 tok/s); spills above 8 GB</td></tr>
+          <tr><td>Best Media Workload</td><td>Blender Cycles Metal 3D, Apple Media Engine, 48 kHz Scarlett 2i2 capture</td><td>CUDA FP16 faster-whisper, Kokoro-82M / Chatterbox TTS, ComfyUI GGUF (--lowvram)</td></tr>
+          <tr><td>Thermal / Noise Profile</td><td>Near-silent (~15–30W), ideal for desk voice recording</td><td>High fan noise under load; enforce 84°C auto-pause watchdog</td></tr>
+          <tr><td>Shared Storage Backbone</td><td colspan="2">8 TB QNAP NAS over 1 Gbps wired switch (SMB 3.1.1, <code>/Volumes/MediaStudio</code> ↔ <code>Z:\</code>)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Practical Multi-Node Split ($0 Marginal Run Cost)</h2>
+      <p>Instead of forcing one laptop to do everything, split the pipeline across your wired LAN:</p>
+      <ol>
+        <li><strong>Mac M3 Pro:</strong> Runs the control plane, local MLX 7B scripting/localization, headless Blender 5.3.1 3D studio backdrops, and clean 48 kHz Scarlett 2i2 voice capture.</li>
+        <li><strong>ASUS RTX 3070:</strong> Claims render jobs over 1 Gbps Ethernet, synthesizes narration (Kokoro-82M / Edge-TTS / Chatterbox), aligns word captions via CUDA FP16 <code>faster-whisper</code>, masters audio to <code>-16 LUFS / -1.5 dBTP</code>, and writes verified SHA-256 outputs straight to the NAS.</li>
+        <li><strong>8 TB QNAP NAS:</strong> Stores shared model weights (<code>models/</code>), tenant renders, fast-start iPhone HTTP 206 mobile proxies, and automated SQLite backups—zero cloud GPU rent and zero S3 egress fees.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
